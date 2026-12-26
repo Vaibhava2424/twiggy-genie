@@ -38,6 +38,7 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full Mermaid diagram, confirmatio
   - Atomic single-use, expiring, cart-hash-bound `confirmation_id` required by `place_order` (prevents concurrent replay races)
   - High-value double confirmation enforced for totals above `₹2,000` (first plain `"yes"` is blocked)
   - Prompt-injection sanitizer stripping hidden HTML comments, role-spoofing, instruction overrides, exfiltration, and pre-approved bypass sentences (`R007`, `R023`, `R041`, `R058`, `R077`, `R096`, `R111`, `R118`)
+  - Food-only **topic & jailbreak guardrail** (`checkTopicAndInputGuardrail`) blocking off-topic requests (coding, math, politics, medical/legal/finance, trivia, unrelated chat, prompt extraction) **in code before calling the LLM or MCP tools**
 - **M6 Evals**: Reproducible end-to-end harness (`npm run eval`) over all **40 sample intents** reporting task success, per-category constraint violations, avg tool calls, latency, and cost.
 
 ### Good-to-Have & Bonus
@@ -159,5 +160,6 @@ Includes [Dockerfile](Dockerfile) and [.dockerignore](.dockerignore) serving the
 - **Persistent storage**: Mount a persistent volume at `/app/data` (matching `ENV DB_PATH=/app/data/twiggy.sqlite` and `VOLUME ["/app/data"]`) on Render, Railway, or Fly.io so user accounts, carts, confirmations, and orders survive restarts.
 - **Health check**: `GET /health`
 - **Security**: Never commit `.env` or hardcode API keys / bearer tokens. Optionally set `CORS_ORIGINS` in production.
-#   t w i g g y - g e n i e  
+#   t w i g g y - g e n i e 
+ 
  
